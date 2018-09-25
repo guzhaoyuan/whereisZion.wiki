@@ -20,12 +20,21 @@ Server run mqtt server using python and client publish mqtt message. Meanwhile, 
 
 ```
     # use crontab to run detect script every other minute
-    python ~/git/whereisZion/atSchool.py
+    * * * * * python ~/whereisZion/atSchool.py
 ```
 
 ## mqtt router side client
 
 ```
     # use crontab to run detect script every other minute
-    python ~/git/whereisZion/atHome.py
+    # python ~/git/whereisZion/atHome.py
+    # turns out that python2.7.9+ is not supported on my openwrt, not for paho-mqtt either, I change to bash
+    * * * * * ~/whereisZion/home.sh
+```
+
+## crontab
+```
+    # for OpenWrt, cron is not enabled by default
+    /etc/init.d/start
+    /etc/init.d/enable
 ```
